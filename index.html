@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+    @page {
+      size: A4;
+      margin: 20mm 16mm 20mm 16mm;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family:'IBM Plex Sans Arabic', sans-serif; direction:rtl; text-align:right;
+      color:#e8edf5; background:#0a0e14;
+      font-size:11.2pt; line-height:1.7;
+    }
+    a { color:#00E5D0; text-decoration:none; }
+    code { font-family:'JetBrains Mono',monospace; background:#0b1119;
+      padding:1px 6px; border-radius:5px; font-size:.9em; color:#00E5D0; }
+    strong { color:#00E5D0; font-weight:800; }
+
+    /* ---------- COVER ---------- */
+    .cover {
+      position:relative; height:257mm; margin:-20mm -16mm 0 -16mm;
+      background:radial-gradient(900px 600px at 80% 0%, rgba(0,229,208,.18), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(37,99,235,.20), transparent 55%), #0a0e14; color:#fff;
+      padding:38mm 20mm; display:flex; flex-direction:column;
+      page-break-after:always; overflow:hidden;
+    }
+    .cover-kicker { font-size:13pt; letter-spacing:2px; text-transform:uppercase;
+      color:rgba(255,255,255,.85); font-weight:700; margin-bottom:14mm; }
+    .cover-kicker .dot { color:#19f0ff; }
+    .cover h1 { font-size:33pt; font-weight:900; line-height:1.25; margin-bottom:8mm;
+      color:#fff; max-width:150mm; }
+    .cover .csub { font-size:15pt; font-weight:500; color:rgba(255,255,255,.9);
+      max-width:150mm; line-height:1.6; }
+    .cover-meta { margin-top:auto; display:flex; flex-direction:column; gap:5mm; }
+    .cover-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6mm; }
+    .cover-chip { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+      border-radius:999px; padding:4px 14px; font-size:9.5pt; font-weight:700; color:#fff; }
+    .cover-chip.conf { background:rgba(255,255,255,.22); }
+    .cover-info { display:flex; gap:16mm; flex-wrap:wrap; }
+    .cover-info .k { font-size:9pt; text-transform:uppercase; letter-spacing:1px;
+      color:rgba(255,255,255,.7); margin-bottom:2px; }
+    .cover-info .v { font-size:12pt; font-weight:800; color:#fff; }
+    .cover-line { position:absolute; left:0; top:0; bottom:0; width:3px;
+      background:linear-gradient(180deg,#19f0ff,transparent); opacity:.6; }
+
+    /* ---------- SECTIONS ---------- */
+    h2.sec { font-size:18pt; font-weight:900; color:#00E5D0;
+      margin:9mm 0 4mm; padding-bottom:3mm; border-bottom:2px solid rgba(255,255,255,.09);
+      display:flex; align-items:center; gap:10px; page-break-after:avoid; }
+    h3.sec { font-size:13.5pt; font-weight:800; color:#e8edf5; margin:6mm 0 3mm; page-break-after:avoid; }
+    .sn { display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px;
+      padding:0 8px; border-radius:9px; background:rgba(0,229,208,.12); border:1px solid rgba(0,229,208,.32);
+      color:#00E5D0; font-size:12pt; font-weight:900; font-family:'JetBrains Mono'; }
+    .rsec { page-break-inside:auto; }
+    p { margin:0 0 3mm; color:#e8edf5; }
+    .rl { margin:0 0 4mm; padding-right:7mm; }
+    .rl li { margin:1.5mm 0; }
+
+    /* callouts */
+    .callout { display:flex; gap:10px; padding:4mm 5mm; border-radius:12px; margin:4mm 0;
+      background:#0d1320; border:1px solid rgba(255,255,255,.09);
+      border-right:4px solid #00E5D0; page-break-inside:avoid; }
+    .callout .ci { font-size:15pt; line-height:1.2; }
+    .callout-warn { border-right-color:#ff5d6c; }
+    .callout-key { border-right-color:#ffc24b; background:rgba(0,229,208,.07); }
+    .callout-tip { border-right-color:#34e0a1; }
+
+    /* quotes */
+    blockquote { background:rgba(0,229,208,.07); border-right:4px solid #00E5D0;
+      padding:4mm 6mm; border-radius:10px; margin:4mm 0; font-style:italic; color:#e8edf5;
+      page-break-inside:avoid; }
+    .qcite { margin-top:2mm; font-style:normal; font-weight:700; color:#9aa6b8; font-size:.9em; }
+
+    /* code */
+    pre.code { background:#0b1119; border:1px solid rgba(255,255,255,.09); border-radius:10px;
+      padding:4mm 5mm; font-family:'JetBrains Mono',monospace; font-size:9.5pt; color:#19f0ff;
+      direction:ltr; text-align:left; white-space:pre-wrap; margin:4mm 0; page-break-inside:avoid; line-height:1.6; }
+
+    /* tables */
+    .tbl-wrap { margin:4mm 0; page-break-inside:avoid; }
+    table { width:100%; border-collapse:collapse; font-size:10pt; }
+    th,td { text-align:right; padding:3mm 4mm; border-bottom:1px solid rgba(255,255,255,.09); }
+    th { background:rgba(0,229,208,.12); color:#00E5D0; font-weight:800; font-size:9.5pt;
+      border-bottom:2px solid rgba(0,229,208,.32); }
+    tbody tr:nth-child(even) { background:#0d1320; }
+    .tcap { font-size:9pt; color:#9aa6b8; margin-top:2mm; text-align:center; }
+
+    /* stats */
+    .stats { display:flex; gap:4mm; flex-wrap:wrap; margin:4mm 0; }
+    .stat { flex:1; min-width:38mm; background:#0d1320; border:1px solid rgba(255,255,255,.09);
+      border-radius:12px; padding:5mm; text-align:center; page-break-inside:avoid; }
+    .stat-v { font-size:22pt; font-weight:900; color:#00E5D0; font-family:'JetBrains Mono'; line-height:1.1; }
+    .stat-l { font-size:9pt; color:#9aa6b8; margin-top:2mm; font-weight:600; }
+
+    hr.div { border:none; border-top:1px solid rgba(255,255,255,.09); margin:6mm 0; }
+    .pagebreak { page-break-after:always; }
+
+    /* key findings */
+    .kf-wrap { margin:4mm 0; }
+    .kf { display:flex; gap:10px; align-items:flex-start; background:#0d1320;
+      border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:4mm 5mm; margin:2.5mm 0; page-break-inside:avoid; }
+    .kf-n { flex:none; width:26px; height:26px; border-radius:50%; background:#00E5D0;
+      color:#062; font-weight:900; display:flex; align-items:center;
+      justify-content:center; font-size:11pt; }
+    .kf-t { font-size:10.5pt; }
+
+    /* exec */
+    .exec { background:#0d1320; border:1px solid rgba(255,255,255,.09); border-radius:16px;
+      padding:6mm 7mm; margin:4mm 0 6mm; }
+    .exec-h { margin-top:0; }
+
+    /* toc */
+    .toc { page-break-after:always; }
+    .toc-row { display:flex; align-items:center; gap:8px; padding:2.5mm 0; border-bottom:1px dashed rgba(255,255,255,.09); }
+    .toc-row a { display:flex; align-items:center; gap:10px; color:#e8edf5; font-weight:600; flex:1; }
+    .toc-n { font-family:'JetBrains Mono'; font-weight:800; color:#00E5D0; min-width:34px; }
+
+    /* sources */
+    .src { display:flex; gap:10px; padding:3mm 0; border-bottom:1px solid rgba(255,255,255,.09); page-break-inside:avoid; }
+    .src-n { font-family:'JetBrains Mono'; font-weight:800; color:#00E5D0; flex:none; }
+    .src-t { font-weight:700; font-size:10.5pt; }
+    .src-u { font-family:'JetBrains Mono'; font-size:8.5pt; color:#19f0ff;
+      direction:ltr; text-align:right; word-break:break-all; }
+    .src-m { font-size:9pt; color:#9aa6b8; }
+    
+    /* ===== RESPONSIVE WEB MODE ===== */
+    @page { margin:0; }
+    html { scroll-behavior:smooth; }
+    body { font-size:17px; line-height:1.85; max-width:860px; margin:0 auto;
+      padding:0 20px 80px; background:#0a0e14; }
+    .cover { height:auto; min-height:auto; margin:0 -20px 30px; padding:64px 32px 56px;
+      page-break-after:auto; border-radius:0 0 28px 28px; }
+    .cover h1 { font-size:clamp(26px,6vw,44px); max-width:100%; }
+    .cover .csub { font-size:clamp(15px,3.6vw,19px); max-width:100%; }
+    .cover-kicker { margin-bottom:32px; }
+    .cover-meta { margin-top:40px; }
+    h2.sec { font-size:clamp(20px,4.6vw,26px); margin:36px 0 16px; padding-bottom:12px; scroll-margin-top:16px; }
+    h3.sec { font-size:clamp(17px,3.8vw,20px); margin:24px 0 12px; }
+    .sn { min-width:36px; height:36px; font-size:16px; }
+    p { margin:0 0 14px; }
+    .rl { padding-right:22px; margin-bottom:16px; }
+    .rl li { margin:8px 0; }
+    .callout { padding:16px 18px; margin:18px 0; border-radius:14px; }
+    .callout .ci { font-size:22px; }
+    blockquote { padding:16px 20px; margin:18px 0; }
+    pre.code { padding:16px 18px; font-size:14px; margin:18px 0; overflow-x:auto; }
+    .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:18px 0; }
+    table { font-size:15px; min-width:100%; }
+    th,td { padding:12px 14px; }
+    .stats { gap:14px; margin:18px 0; }
+    .stat { min-width:120px; padding:20px 16px; border-radius:16px; }
+    .stat-v { font-size:32px; }
+    .stat-l { font-size:13px; }
+    .exec { padding:24px 26px; margin:20px 0 30px; border-radius:20px; }
+    .kf { padding:16px 18px; margin:10px 0; border-radius:14px; }
+    .kf-n { width:32px; height:32px; font-size:15px; }
+    .kf-t { font-size:16px; }
+    .toc { page-break-after:auto; }
+    .toc-row { padding:12px 0; }
+    .src { padding:14px 0; }
+    .src-t { font-size:16px; }
+    .src-u { font-size:12px; }
+    /* reading progress bar */
+    #progress { position:fixed; top:0; right:0; height:4px; width:0%;
+      background:linear-gradient(90deg,#00E5D0,#19f0ff);
+      z-index:999; transition:width .1s ease; box-shadow:0 0 10px #00E5D0; }
+    /* back-to-top */
+    #totop { position:fixed; bottom:22px; left:22px; width:46px; height:46px;
+      border-radius:50%; background:#00E5D0; color:#062;
+      border:none; font-size:22px; cursor:pointer; display:none; align-items:center; justify-content:center;
+      box-shadow:0 6px 20px rgba(0,0,0,.35); z-index:998; }
+    @media (max-width:600px) {
+      .cover { padding:48px 22px 40px; }
+      .cover-info { gap:20px; }
+      .stats { flex-direction:column; }
+    }
+    /* theme toggle button */
+    #themebtn { position:fixed; top:14px; left:14px; z-index:1000;
+      background:rgba(127,127,127,.18); border:1px solid rgba(127,127,127,.35); color:#fff;
+      backdrop-filter:blur(8px); border-radius:999px; padding:8px 16px; font-size:14px;
+      font-weight:700; cursor:pointer; font-family:inherit; }
+    
+    /* ===== ALT THEME (toggled) ===== */
+    [data-theme="alt"] body { background:#ffffff; color:#14202e; }
+    [data-theme="alt"] p, [data-theme="alt"] .kf-t, [data-theme="alt"] li { color:#14202e; }
+    [data-theme="alt"] h2.sec { color:#0b3d91; border-bottom-color:#dde5ee; }
+    [data-theme="alt"] h3.sec { color:#14202e; }
+    [data-theme="alt"] strong { color:#0b3d91; }
+    [data-theme="alt"] a, [data-theme="alt"] .sn, [data-theme="alt"] .toc-n,
+    [data-theme="alt"] .src-n, [data-theme="alt"] .stat-v { color:#1e5fbf; }
+    [data-theme="alt"] .cover { background:linear-gradient(135deg, #0b3d91 0%, #1e5fbf 55%, #2f80ed 100%); }
+    [data-theme="alt"] .exec, [data-theme="alt"] .stat, [data-theme="alt"] .kf,
+    [data-theme="alt"] .callout { background:#f7fafd; border-color:#dde5ee; }
+    [data-theme="alt"] blockquote { background:#eef4fc; border-inline-start-color:#1e5fbf; }
+    [data-theme="alt"] pre.code { background:#f2f5f9; border-color:#dde5ee;
+      color:#0b3d91; }
+    [data-theme="alt"] th { background:#eaf1fc; color:#1e5fbf; border-bottom-color:#c3d8f5; }
+    [data-theme="alt"] td { border-bottom-color:#dde5ee; }
+    [data-theme="alt"] tbody tr:nth-child(even) { background:#f7fafd; }
+    [data-theme="alt"] .sn { background:#eaf1fc; border-color:#c3d8f5; }
+    [data-theme="alt"] .kf-n { background:#1e5fbf; color:#fff; }
+    [data-theme="alt"] .muted, [data-theme="alt"] .src-m, [data-theme="alt"] .stat-l { color:#5b6b7d; }
+    </style></head>
+<body>
+  <div class="cover">
+    <div class="cover-line"></div>
+    <div class="cover-kicker">تقرير بحثي معمّق <span class="dot">◆</span></div>
+    <h1>الدبلومة الأمريكية مقابل الثانوية العامة</h1>
+    <div class="csub">مقارنة شاملة تفصيلية — كل بُعد، بالأرقام والمصادر (نظام 2025/2026 والبكالوريا الجديدة)</div>
+    <div class="cover-meta">
+      <div class="cover-chips"><span class="cover-chip">تعليم مصر</span><span class="cover-chip">الدبلومة الأمريكية</span><span class="cover-chip">الثانوية العامة</span><span class="cover-chip">البكالوريا 2026</span><span class="cover-chip">التنسيق</span><span class="cover-chip">EST/SAT</span><span class="cover-chip conf">مستوى الثقة: عالية</span></div>
+      <div class="cover-info">
+        <div><div class="k">إعداد</div><div class="v">إسلام — Deep Research</div></div>
+        <div><div class="k">التاريخ</div><div class="v">2026-07-03</div></div>
+      </div>
+    </div>
+  </div>
+  
+        <section class="exec">
+          <h2 class="sec exec-h">الملخص التنفيذي</h2>
+          <p>ده تقرير مقارنة شاملة بين <strong>الدبلومة الأمريكية</strong> (High School Diploma) و<strong>الثانوية العامة</strong> المصرية، متعمّق في كل بُعد: النظام الأكاديمي، الامتحانات، طريقة حساب المجموع/المعادلة، التكلفة الحقيقية، القبول الجامعي والحدود الدنيا، الضغط النفسي، والمستقبل — بالأرقام الرسمية لسنة 2025/2026 ومعاها أصوات حقيقية من السوشيال ميديا (ريديت/يوتيوب/تيك توك/فيسبوك).</p><p>الخلاصة المبكرة: مفيش نظام "أفضل" مُطلق — الأفضلية بتعتمد على <strong>هدفك</strong> و<strong>ميزانيتك</strong>. الدبلومة تتفوّق في اللغة والمرونة والسفر والراحة النفسية، لكنها <strong>غالية جدًا</strong> وكوتة القبول الحكومي فيها <strong>5% بس</strong>. الثانوية العامة أرخص بكتير وهي المسار الأساسي للجامعات الحكومية، لكن ضغطها النفسي جهنمي واعتمادها على الحفظ أعلى. ومهم جدًا: طالب تالتة ثانوي دلوقتي <strong>لسه في النظام العادي (320 درجة)</strong>، أما البكالوريا الجديدة فبتبدأ من أولى ثانوي 2025/2026.</p><p>التقرير مبني على مصادر رسمية (المجلس الأعلى للجامعات، موقع EST الرسمي، وزارة التربية والتعليم، مكتب التنسيق) + مواقع إخبارية موثوقة + طبقة سوشيال ميديا لآراء الناس الحقيقية. أي رقم بيتغيّر سنويًا مُنبَّه عليه.</p>
+          <div class="kf-wrap"><div class="kf"><div class="kf-n">1</div><div class="kf-t">الدبلومة أغلى بمراحل: مصاريف مدرسة ~50 ألف لأكتر من 800 ألف جنيه/سنة + رسوم EST/SAT + سناتر تحضير — مقابل تعليم حكومي شبه مجاني (بس دروس خصوصية بتوصل ~100 ألف جنيه/سنة لتالتة ثانوي).</div></div><div class="kf"><div class="kf-n">2</div><div class="kf-t">القبول الحكومي (طب/هندسة) بالدبلومة ممكن لكنه شرس: كوتة الشهادات المعادلة اتخفضت لـ 5% فقط من مقاعد كل كلية سنة 2025/2026، والحد الأدنى للطب ~95%.</div></div><div class="kf"><div class="kf-n">3</div><div class="kf-t">الثانوية 2025 (رسمي): طب 93.12% · أسنان 92.65% · علاج طبيعي 92.03% · صيدلة 91.87% · هندسة ~89% · حاسبات أقل.</div></div><div class="kf"><div class="kf-n">4</div><div class="kf-t">معادلة الدبلومة = 40% من الـ GPA + 60% من EST/SAT I + بونص لحد 15% من EST II (مواد) = المجموع الاعتباري.</div></div><div class="kf"><div class="kf-n">5</div><div class="kf-t">إجماع السوشيال ميديا: ضغط الثانوية النفسي أقسى بكتير (حالات انتحار موثقة)، وأكبر شكوى ضد الدبلومة هي التكلفة، وميزتها الأساسية اللغة الإنجليزية والسفر.</div></div><div class="kf"><div class="kf-n">6</div><div class="kf-t">البكالوريا المصرية الجديدة (قرار 213 لسنة 2025) مطبّقة فعليًا على أولى ثانوي 2025/2026 — 700 درجة على عامين، 7 مواد، 4 مسارات، وحتى 4 محاولات لكل مادة.</div></div></div>
+        </section>
+  <section class="toc"><h2 class="sec">المحتويات</h2><div class="toc-row"><a href="#sec-overview"><span class="toc-n">1</span><span class="toc-t">نظرة عامة: إيه الفرق الجوهري؟</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-system"><span class="toc-n">2</span><span class="toc-t">النظام الأكاديمي وطريقة الدراسة</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-exams"><span class="toc-n">3</span><span class="toc-t">الامتحانات المعيارية: EST مقابل SAT</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-equiv"><span class="toc-n">4</span><span class="toc-t">المعادلة وحساب المجموع الاعتباري (أهم جزء)</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-cost"><span class="toc-n">5</span><span class="toc-t">التكلفة الحقيقية — أهم فرق عملي</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-admission"><span class="toc-n">6</span><span class="toc-t">القبول الجامعي والكوتة الحكومية</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-pressure"><span class="toc-n">7</span><span class="toc-t">الضغط النفسي والصعوبة</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-social"><span class="toc-n">8</span><span class="toc-t">أصوات السوشيال ميديا — تجارب حقيقية</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-bakaloria"><span class="toc-n">9</span><span class="toc-t">البكالوريا المصرية الجديدة (2025/2026)</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-integrity"><span class="toc-n">10</span><span class="toc-t">نزاهة الامتحانات والتكنولوجيا</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-proscons"><span class="toc-n">11</span><span class="toc-t">المزايا والعيوب — ملخص الحسم</span></a><span class="toc-dots"></span></div><div class="toc-row"><a href="#sec-conclusion"><span class="toc-n">12</span><span class="toc-t">الخلاصة والتوصية</span></a><span class="toc-dots"></span></div></section>
+  <section class="rsec"><h2 class="sec" id="sec-overview"><span class="sn">1</span>نظرة عامة: إيه الفرق الجوهري؟</h2>
+<p><strong>الثانوية العامة</strong> نظام مصري حكومي، بالعربي، بيعتمد على امتحان نهائي في آخر سنة (سنة الحسم)، والمجموع بيحدد الكلية عن طريق مكتب التنسيق. <strong>الدبلومة الأمريكية</strong> شهادة ثانوية أجنبية بتُدرَّس في مدارس دولية جوّه مصر بالإنجليزي كامل بنظام الساعات المعتمدة (Credits)، ومعادلة رسميًا للثانوية العامة، وبيتقبل بيها الطالب في الجامعات المصرية ضمن كوتة "الشهادات المعادلة" أو في الجامعات الخاصة/الأجنبية والخارج.</p>
+<div class="callout callout-key"><span class="ci">🔑</span><div>الفكرة اللي لازم تفهمها من الأول: مفيش "الأحسن" بشكل مُطلق. القرار بيعتمد على 3 حاجات — <strong>هدفك</strong> (حكومي محلي ولا خاص/سفر)، <strong>ميزانيتك</strong>، و<strong>قدراتك في اللغة والمذاكرة</strong>.</div></div>
+<div class="stats"><div class="stat"><div class="stat-v">700</div><div class="stat-l">درجة البكالوريا الجديدة (عامين)</div></div><div class="stat"><div class="stat-v">320</div><div class="stat-l">درجة الثانوية العادية الحالية</div></div><div class="stat"><div class="stat-v">1600</div><div class="stat-l">درجة EST I / SAT</div></div><div class="stat"><div class="stat-v">5%</div><div class="stat-l">كوتة المعادلة بالحكومي</div></div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-system"><span class="sn">2</span>النظام الأكاديمي وطريقة الدراسة</h2>
+<h2 class="sec">الثانوية العامة — النظام العادي الحالي</h2>
+<p>3 سنوات: أولى ثانوي (سنة عامة)، تانية ثانوي (بداية التشعيب)، تالتة ثانوي (سنة الحسم). الشُعب: <strong>علمي علوم</strong> (أحياء+كيمياء+فيزياء)، <strong>علمي رياضة</strong> (رياضيات بحتة وتطبيقية+فيزياء+كيمياء)، <strong>أدبي</strong>. المجموع الكلي الحالي <strong>320 درجة</strong> (مواد تالتة ثانوي فقط تُحسب؛ التربية الرياضية والدينية مواد نجاح لا تُضاف).</p>
+<div class="callout callout-info"><span class="ci">ℹ️</span><div>طالب <strong>تالتة ثانوي علمي رياضة</strong> دلوقتي = داخل ضمن النظام العادي 320 درجة، مش البكالوريا الجديدة.</div></div>
+<h2 class="sec">الدبلومة الأمريكية</h2>
+<p>بتغطي Grade 9 لحد Grade 12 بنظام <strong>الساعات المعتمدة (Credits)</strong> — الطالب بيجمع في حدود <strong>22–24 ساعة معتمدة</strong> للتخرج، موزّعة على مواد أساسية (English, Math, Science, Social Studies) + مواد اختيارية (Electives). التقييم بمعدل تراكمي <strong>GPA من 4.0</strong> (وبعض المدارس Weighted GPA لحد 5.0 لمواد Honors/AP).</p>
+<div class="callout callout-warn"><span class="ci">⚠️</span><div>شرط مهم: لازم الطالب ياخد <strong>المواد المؤهلة (Qualifying Subjects)</strong> للكلية اللي عايزها — اللي عايز طب لازم Biology + Chemistry، واللي عايز هندسة لازم Physics + Math متقدمة. من غيرها <strong>مش هيتقبل</strong> مهما كان مجموعه.</div></div>
+<div class="tbl-wrap"><table><thead><tr><th>البُعد</th><th>الدبلومة الأمريكية</th><th>الثانوية العامة</th></tr></thead><tbody><tr><td>اللغة</td><td>إنجليزي بالكامل</td><td>عربي (بعض المواد إنجليزي)</td></tr><tr><td>نظام التقييم</td><td>GPA تراكمي + EST/SAT</td><td>امتحان نهائي (سنة الحسم)</td></tr><tr><td>نمط التعلّم</td><td>مهارات/تفكير/بحث</td><td>حفظ وتحصيل أكاديمي</td></tr><tr><td>المرونة</td><td>عالية (اختيار مواد)</td><td>محدودة (شعبة ثابتة)</td></tr><tr><td>مدة الحسم</td><td>موزّعة (محاولات متعددة)</td><td>مركّزة في سنة واحدة</td></tr></tbody></table><div class="tcap">مقارنة نظام الدراسة</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-exams"><span class="sn">3</span>الامتحانات المعيارية: EST مقابل SAT</h2>
+<p>الدبلومة لوحدها <strong>مش كفاية</strong> للقبول الجامعي في مصر — لازم امتحان قبول دولي معياري فوقها. النسخة المصرية المعتمدة هي <strong>EST (Egyptian Scholastic Test)</strong>، معتمدة رسميًا من المجلس الأعلى للجامعات، وبتتعمل ~5 مرات في السنة.</p>
+<div class="tbl-wrap"><table><thead><tr><th>البند</th><th>SAT</th><th>ACT</th><th>EST (المصري)</th></tr></thead><tbody><tr><td>الدرجة</td><td>/1600</td><td>/36</td><td>/1600</td></tr><tr><td>مرات في السنة</td><td>~7</td><td>7</td><td>5 (جمعة/سبت)</td></tr><tr><td>قسم مواد علمية</td><td>لا</td><td>أيوه</td><td>أيوه (EST II)</td></tr><tr><td>متاح جوّه مصر</td><td>🔴 ممنوع</td><td>🟡 مواعيد قليلة</td><td>🟢 المعتمد</td></tr></tbody></table><div class="tcap">SAT / ACT / EST — الفروق</div></div>
+<div class="callout callout-warn"><span class="ci">⚠️</span><div>تحذير مهم: <strong>SAT II (Subject Tests) اتلغت نهائيًا من College Board سنة 2021</strong> — مبقتش موجودة خالص. أي خطة مبنية على "EST 1 + SAT 2" مستحيلة دلوقتي. المسار الوحيد لامتحانات المواد جوّه مصر هو <strong>EST II</strong>.</div></div>
+<h2 class="sec">تركيب EST</h2>
+<ul class="rl"><li><strong>EST I (إلزامي للكل):</strong> لغة إنجليزية (Reading/Writing) + رياضيات — من 1600. يؤهل للكليات النظرية.</li><li><strong>EST II (مواد منفصلة):</strong> Math Level 1/2, Physics, Chemistry, Biology — كل مادة من 800. مطلوب <strong>للكليات العملية</strong> (طب/هندسة/حاسبات/علوم).</li><li>الحد الأدنى التقريبي: EST I ~1050/1600، EST II ~1100/1600 (بيتغير سنويًا).</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th>نوع الكلية</th><th>أمثلة</th><th>المطلوب</th></tr></thead><tbody><tr><td>نظرية</td><td>تجارة، آداب، حقوق، إعلام، اقتصاد وعلوم سياسية</td><td>EST I فقط (أو SAT I)</td></tr><tr><td>عملية</td><td>طب، صيدلة، هندسة، حاسبات، علوم</td><td>EST I + EST II (مواد)</td></tr></tbody></table><div class="tcap">الكليات النظرية مقابل العملية — إيه المطلوب</div></div>
+<div class="callout callout-tip"><span class="ci">💡</span><div>مسار الهندسة/الحاسبات: استهدف <strong>EST I أعلى من 1200</strong> (وأعلى من 1300 لكليات القمة) + <strong>EST II في Math Level 2 و Physics</strong> — الماديتين دول بيفتحوا الهندسة والحاسبات.</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-equiv"><span class="sn">4</span>المعادلة وحساب المجموع الاعتباري (أهم جزء)</h2>
+<p>الدبلومة <strong>مش بتتحسب زي الثانوية</strong> (مش امتحان واحد في آخر سنة). بتتحسب على مكوّنات مدموجة عشان تطلع <strong>نسبة مئوية اعتبارية</strong> الطالب بيتقدم بيها للتنسيق:</p>
+<div class="stats"><div class="stat"><div class="stat-v">40%</div><div class="stat-l">من الـ GPA (أعمال السنة)</div></div><div class="stat"><div class="stat-v">60%</div><div class="stat-l">من EST/SAT I</div></div><div class="stat"><div class="stat-v">+15%</div><div class="stat-l">بونص من EST II لكليات القمة</div></div></div>
+<div class="callout callout-key"><span class="ci">🔑</span><div>الصيغة المبسطة المتداولة: <strong>40% GPA + 60% (EST/SAT I) + بونص لحد 15% من (EST/SAT II) = المجموع الاعتباري العام</strong>. يعني لو GPA عالي بس سكور EST وحش → المجموع بيقع، والعكس.</div></div>
+<h2 class="sec">الحدود الدنيا لطلاب المعادلة (2025/2026)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>الكلية</th><th>الحد الأدنى التقريبي</th></tr></thead><tbody><tr><td>طب بشري</td><td>~95%</td></tr><tr><td>أسنان / صيدلة / علاج طبيعي</td><td>~90%</td></tr><tr><td>هندسة / حاسبات</td><td>أقل نسبيًا (تنافسي)</td></tr><tr><td>الجامعات الخاصة والأهلية</td><td>بيبدأ من ~55% لبعض الكليات</td></tr></tbody></table><div class="tcap">حدود دنيا تقريبية للشهادات المعادلة بالحكومي</div></div>
+<div class="callout callout-warn"><span class="ci">⚠️</span><div>شرط المعادلة: مكتب التنسيق بيقبل <strong>أصول الشهادات فقط</strong> (Transcript + الدبلومة النهائية)، معتمدة من الهيئة المانحة <strong>بجنيف</strong> ومصدّقة من <strong>السفارة</strong>. ده محتاج وقت ومجهود وفلوس.</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-cost"><span class="sn">5</span>التكلفة الحقيقية — أهم فرق عملي</h2>
+<h2 class="sec">الدبلومة الأمريكية</h2>
+<ul class="rl"><li><strong>مصاريف المدرسة:</strong> من ~50,000 لحد ~100,000 جنيه/سنة للمدارس المتوسطة، وبعد زيادات 2026 المدارس الدولية عمومًا من ~26,000 لأكتر من <strong>800,000 جنيه/سنة</strong> للفاخر.</li><li><strong>رسوم EST:</strong> رسوم منفصلة لكل امتحان (EST I و EST II)، ومحاولات متعددة لتحسين السكور = تكلفة متراكمة.</li><li><strong>سناتر تحضير EST/SAT</strong> فوق مصاريف المدرسة.</li><li><strong>الإجمالي على 3 سنوات (G10–G12):</strong> ~150,000 لأكتر من 450,000 جنيه مصاريف مدرسة فقط + امتحانات + معادلة.</li></ul>
+<h2 class="sec">الثانوية العامة</h2>
+<p>التعليم الحكومي "مجاني"، لكن التكلفة الحقيقية في <strong>الدروس الخصوصية</strong>: سوق الدروس في مصر بيتجاوز <strong>80 مليار جنيه سنويًا</strong> (تقديرات أعلى توصل 247 مليار). للطالب في تالتة ثانوي: قد توصل ~2000 جنيه/مادة شهريًا، + كتب خارجية 5,000–7,000 جنيه/سنة. الإجمالي السنوي الواقعي لأسرة طالب علمي بيتراوح من عشرات الآلاف وقد يتجاوز <strong>100 ألف جنيه</strong> للمدرّسين المتميزين.</p>
+<div class="callout callout-stat"><span class="ci">📊</span><div>المحصلة: الدبلومة <strong>أغلى بمراحل</strong> من الثانوية حتى مع حساب الدروس الخصوصية — لكن الفجوة بتضيق لو الطالب هيدخل جامعة خاصة في الحالتين.</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-admission"><span class="sn">6</span>القبول الجامعي والكوتة الحكومية</h2>
+<div class="callout callout-key"><span class="ci">🔑</span><div>أهم نقطة عملية للدبلومة: المجلس الأعلى للجامعات حدد كوتة قبول طلاب الشهادات المعادلة (العربية والأجنبية معًا) = <strong>5% فقط</strong> من إجمالي مقاعد كل كلية سنة 2025/2026 (بعد ما كانت 10%).</div></div>
+<p>يعني إيه؟ <strong>نظريًا</strong> تقدر تدخل طب/هندسة حكومي بالدبلومة، <strong>بس المنافسة على الـ5% دي شرسة جدًا</strong> والحد الأدنى عالي (~95% للطب). عشان كده الغالبية العظمى من طلاب الدبلومة بيتجهوا للجامعات الخاصة/الأهلية/الأجنبية.</p>
+<div class="tbl-wrap"><table><thead><tr><th>نوع الجامعة</th><th>الدبلومة الأمريكية</th><th>الثانوية العامة</th></tr></thead><tbody><tr><td>حكومية (طب/هندسة)</td><td>كوتة 5% + حدود عالية</td><td>المسار الأساسي (أغلب المقاعد)</td></tr><tr><td>خاصة / أهلية</td><td>قبول سهل نسبيًا</td><td>متاح</td></tr><tr><td>أجنبية (AUC/GUC) والسفر</td><td>ممتاز ومثالي</td><td>أصعب (ميزة لغوية أقل)</td></tr></tbody></table><div class="tcap">الجامعات وقبول كل شهادة</div></div>
+<h2 class="sec">الحدود الدنيا للثانوية العامة — تنسيق 2025 (رسمي)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>الكلية</th><th>الحد الأدنى 2025</th><th>مقارنة 2024</th></tr></thead><tbody><tr><td>الطب البشري</td><td>93.12%</td><td>~91.34% ▲</td></tr><tr><td>طب الأسنان</td><td>92.65%</td><td>—</td></tr><tr><td>العلاج الطبيعي</td><td>92.03%</td><td>—</td></tr><tr><td>الصيدلة</td><td>91.87%</td><td>—</td></tr><tr><td>الهندسة</td><td>~89% (مؤشر)</td><td>متفاوت</td></tr><tr><td>الحاسبات والمعلومات</td><td>أقل من الهندسة</td><td>متفاوت</td></tr></tbody></table><div class="tcap">تنسيق المرحلة الأولى 2025 — أعلنه وزير التعليم العالي</div></div>
+<div class="callout callout-info"><span class="ci">ℹ️</span><div>ملاحظة: الطب/الأسنان/الصيدلة/العلاج الطبيعي أرقام رسمية مؤكدة. أرقام الهندسة/الحاسبات مؤشرات صحفية بتتفاوت بين الجامعات (القاهرة/عين شمس أعلى، الأقاليم أقل).</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-pressure"><span class="sn">7</span>الضغط النفسي والصعوبة</h2>
+<p>الثانوية العامة بتتوصف ثقافيًا بأنها "<strong>شبح</strong>" سنوي بيطارد الأسر المصرية، بسبب مصيرية سنة واحدة بتحدد الكلية والمهنة. الضغط النفسي والعائلي هائل، وفيه حالات انتحار موثّقة مرتبطة بالنتائج.</p>
+<blockquote>المشكلة في الثانوية مش المنهج نفسه — المنهج قوي وشامل — لكن النظام اللي بيحط مستقبلك كله في امتحان واحد.<div class="qcite">— نقاشات طلاب على Reddit r/Egypt</div></blockquote>
+<p>الدبلومة على النقيض: الضغط <strong>موزّع</strong> على سنين وامتحانات متعددة، والطالب يقدر يعيد EST لتحسين السكور، فمفيش "امتحان مصيري واحد". بس فيه وجه تاني: بعض الناس بتنتقد إن الدبلومة "أسهل من اللازم" لدرجة إن فيه طلاب بيطلعوا أضعف أكاديميًا ولغويًا.</p>
+<div class="callout callout-info"><span class="ci">ℹ️</span><div>الثيمة: الدبلومة أخف نفسيًا بوضوح، لكن السهولة سلاح ذو حدين — لو الطالب اتكل عليها ومذاكرش EST كويس، سكوره بيصدمه (طلبة بيوصفوا امتحانات الترايل/EST بأنها "صعبة" وبتفاجئهم).</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-social"><span class="sn">8</span>أصوات السوشيال ميديا — تجارب حقيقية</h2>
+<div class="callout callout-info"><span class="ci">ℹ️</span><div>القسم ده مبني على آراء وتجارب حقيقية من ريديت (r/Egypt) ويوتيوب وتيك توك وجروبات فيسبوك — معاد صياغتها بأمانة. لاحظ إن جزء من المحتوى تسويقي/دعائي فالأرقام استرشادية.</div></div>
+<h2 class="sec">التكلفة</h2>
+<blockquote>المصاريف غير مقدور عليها إلا لطبقة الأغنياء أو اللي عندهم ممتلكات يبيعوها — والتكلفة مبتقفش عند المدرسة، فيه كمان كورسات EST/SAT خارجية.<div class="qcite">— مصادر تعليمية على يوتيوب + نقاشات ريديت</div></blockquote>
+<h2 class="sec">القبول الحكومي — تناقض حقيقي في التجارب</h2>
+<blockquote>صعب طبعًا زي أي نظام، بس مش مستحيل — أنا حاليًا سنة تانية طب حكومي ومتخرج من أمريكان.<div class="qcite">— طالب في جروب فيسبوك</div></blockquote>
+<blockquote>أماكن طلاب الدبلومة في الجامعات الحكومية محدودة جدًا وتنافسية بشكل شرس، خصوصًا في كليات STEM (طب/هندسة).<div class="qcite">— تعليق على Reddit r/Egypt</div></blockquote>
+<p>فيه فيديو لطالبة وصلت لـ 1500 و1560 في Grade 12 ودخلت <strong>طب حكومي</strong> بالدبلومة — دليل إنه ممكن، بس بمجموع/سكور عالي جدًا (ناس بتقول قريب من 1550–1600 لطب القاهرة).</p>
+<h2 class="sec">المستقبل واللغة</h2>
+<blockquote>أكبر ميزة إن الدبلومة بتقوّي الإنجليزي جدًا وبتدّي مهارات تفكير نقدي وبحث — وده بيفتح باب الجامعات الخارجية بسهولة أكبر من الثانوية.<div class="qcite">— إجماع على Reddit r/Egypt</div></blockquote>
+<h2 class="sec">الندم والتوصية</h2>
+<blockquote>قابلت ناس اتحوّلت من ثانوية لدبلومة والعكس — كل طرف بيقولّي إن نظامه أحسن من التاني. الرضا بيعتمد على الشخص وظروفه مش على النظام.<div class="qcite">— Reddit r/Egypt</div></blockquote>
+<div class="callout callout-tip"><span class="ci">💡</span><div>أكتر توصية متكررة: <strong>قرّر الأول عايز تعمل إيه</strong> — لو سفر أو خاص/AUC → دبلومة؛ لو حكومي محلي وميزانيتك محدودة → الثانوية أوفر وأضمن للتنسيق.</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-bakaloria"><span class="sn">9</span>البكالوريا المصرية الجديدة (2025/2026)</h2>
+<p>تغيير جوهري في التعليم المصري: صدر القرار الوزاري <strong>رقم 213 لسنة 2025</strong> باعتماد نظام "البكالوريا" كبديل للثانوية العامة، ويبدأ التطبيق من <strong>الصف الأول الثانوي 2025/2026</strong>. اختياري بديل بيشتغل جنب النظام التقليدي في المرحلة الانتقالية، واختاره <strong>أكثر من 95%</strong> من طلاب أولى ثانوي.</p>
+<ol class="rl"><li><strong>نظام تراكمي على عامين</strong> (الصف الثاني + الثالث) بدل امتحان واحد مصيري.</li><li><strong>إلغاء علمي/أدبي</strong> واستبدالهم بـ <strong>4 مسارات</strong>: الطب وعلوم الحياة · الهندسة وعلوم الحاسب · الأعمال · الآداب والفنون.</li><li><strong>مجموع 700 درجة</strong> = 7 مواد (كل مادة 100)، الطالب بيدرس 4 مواد في تانية و3 في تالتة.</li><li><strong>حساب الدرجة الأعلى</strong> عبر المحاولات، و<strong>حتى 4 محاولات</strong> لكل مادة على العامين (يخفّف المصيرية).</li><li><strong>رسوم إعادة الامتحان:</strong> المحاولة الأولى مجانية ثم 500 جنيه لكل مادة.</li></ol>
+<div class="callout callout-warn"><span class="ci">⚠️</span><div>مهم للطالب الحالي: البكالوريا بتطبّق على مَن دخل <strong>أولى ثانوي في 2025/2026</strong>. يعني طالب تالتة ثانوي دلوقتي <strong>لسه في النظام العادي (320 درجة)</strong> ومش متأثر بالبكالوريا.</div></div></section>
+<section class="rsec"><h2 class="sec" id="sec-integrity"><span class="sn">10</span>نزاهة الامتحانات والتكنولوجيا</h2>
+<ul class="rl"><li><strong>البابل شيت (Bubble Sheet):</strong> تصحيح إلكتروني 100% دون تدخل بشري لأوراق الإجابة.</li><li><strong>QR Code</strong> على أوراق الأسئلة + نظام مراجعة شبيه بـ VAR لتأمين اللجان.</li><li><strong>محظورات صارمة:</strong> منع الهواتف والساعات الذكية داخل اللجان، وعقوبات مشددة.</li><li><strong>اتجاه نحو الرقمنة:</strong> توسّع في الامتحان الإلكتروني مع تعليمات محدّثة لموسم 2025/2026.</li></ul>
+<p>في الدبلومة، امتحان EST نفسه <strong>إلكتروني</strong> ومؤمّن مركزيًا، وطبيعته "مهارات" أكتر من "حفظ"، فثقافة الغش مختلفة تمامًا عن جو اللجان التقليدي.</p></section>
+<section class="rsec"><h2 class="sec" id="sec-proscons"><span class="sn">11</span>المزايا والعيوب — ملخص الحسم</h2>
+<h2 class="sec">الدبلومة الأمريكية</h2>
+<div class="tbl-wrap"><table><thead><tr><th>المزايا</th><th>العيوب</th></tr></thead><tbody><tr><td>إتقان إنجليزي ممتاز + مهارات تفكير</td><td>تكلفة عالية جدًا</td></tr><tr><td>ضغط نفسي أقل (محاولات متعددة)</td><td>كوتة حكومية 5% فقط</td></tr><tr><td>شهادة دولية + سهولة السفر</td><td>حدود عالية جدًا لكليات القمة (~95% طب)</td></tr><tr><td>مرونة في اختيار المواد</td><td>اعتماد كبير على سكور EST/SAT</td></tr><tr><td>مقبولة في كل الجامعات المصرية</td><td>شروط معادلة وتصديق (جنيف+سفارة)</td></tr></tbody></table></div>
+<h2 class="sec">الثانوية العامة</h2>
+<div class="tbl-wrap"><table><thead><tr><th>المزايا</th><th>العيوب</th></tr></thead><tbody><tr><td>مجانية/رخيصة نسبيًا</td><td>ضغط نفسي جهنمي + شبح سنوي</td></tr><tr><td>المسار الأساسي للحكومي (أغلب المقاعد)</td><td>مصيرية سنة واحدة</td></tr><tr><td>واضحة ومعروفة ومباشرة للتنسيق</td><td>اعتماد على الحفظ</td></tr><tr><td>منهج قوي وشامل</td><td>اقتصاد دروس خصوصية طاحن</td></tr><tr><td>لا تحتاج امتحانات دولية إضافية</td><td>مرونة محدودة</td></tr></tbody></table></div></section>
+<section class="rsec"><h2 class="sec" id="sec-conclusion"><span class="sn">12</span>الخلاصة والتوصية</h2>
+<div class="tbl-wrap"><table><thead><tr><th>المحور</th><th>الدبلومة الأمريكية</th><th>الثانوية العامة</th></tr></thead><tbody><tr><td>اللغة</td><td>إنجليزي بالكامل</td><td>عربي</td></tr><tr><td>التكلفة</td><td>عالية جدًا</td><td>رخيصة نسبيًا</td></tr><tr><td>القبول الحكومي (طب/هندسة)</td><td>كوتة 5% + حدود عالية</td><td>المسار الأساسي</td></tr><tr><td>نمط التقييم</td><td>GPA + EST/SAT (مهارات)</td><td>امتحان نهائي (حفظ)</td></tr><tr><td>الضغط النفسي</td><td>أقل (محاولات متعددة)</td><td>عالي جدًا</td></tr><tr><td>القبول بالخاص/الأجنبي والسفر</td><td>ممتاز</td><td>أقل ميزة</td></tr><tr><td>الأنسب لـ</td><td>من يقدر التكلفة ويستهدف خاص/أجنبي/سفر</td><td>من يستهدف حكومي بتكلفة أقل</td></tr></tbody></table><div class="tcap">ملخص المقارنة النهائي</div></div>
+<div class="callout callout-key"><span class="ci">🔑</span><div>لو الأسرة قادرة ماليًا والطالب إنجليزيه كويس وبيستهدف <strong>جامعة خاصة/أهلية/أجنبية أو السفر</strong> → الدبلومة خيار قوي ومريح نفسيًا. لكن لو الهدف <strong>طب أو هندسة حكومي بتكلفة أقل</strong> → الثانوية أنسب، لأن كوتة المعادلة الحكومية 5% بس والحدود عالية جدًا، والتكلفة الكلية للدبلومة مرتفعة بشكل كبير.</div></div>
+<div class="callout callout-tip"><span class="ci">💡</span><div>نصيحة أخيرة: القرار مش "أنهي نظام أحسن" — القرار هو "أنهي نظام أنسب <strong>ليك إنت</strong> حسب هدفك وميزانيتك". حدّد الهدف الأول، وبعدين اختار النظام اللي بيوصّلك له بأقل تكلفة وأقل مخاطرة.</div></div></section>
+  <section class="sources"><h2 class="sec">المصادر والمراجع</h2><div class="src"><div class="src-n">[1]</div><div class="src-b"><div class="src-t">الثانوية الأجنبية المعادلة — قواعد القبول</div><div class="src-u">https://cnu.mohesr.gov.eg/acceptance/</div><div class="src-m">مجلس الجامعات الأهلية — وزارة التعليم العالي · 2025</div></div></div><div class="src"><div class="src-n">[2]</div><div class="src-b"><div class="src-t">موقع EST مصر الرسمي (الأسئلة الشائعة)</div><div class="src-u">https://egypt.estests.com/faqs</div><div class="src-m">EST Egypt · 2025</div></div></div><div class="src"><div class="src-n">[3]</div><div class="src-b"><div class="src-t">متطلبات القبول للشهادات الثانوية — AUC</div><div class="src-u">https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates</div><div class="src-m">الجامعة الأمريكية بالقاهرة · 2025</div></div></div><div class="src"><div class="src-n">[4]</div><div class="src-b"><div class="src-t">طريقة حساب تنسيق الدبلومة الأمريكية EST</div><div class="src-u">https://shbabbek.com/show/225524</div><div class="src-m">شبابيك · 2024</div></div></div><div class="src"><div class="src-n">[5]</div><div class="src-b"><div class="src-t">الحدود الدنيا للدبلومة الأمريكية 2025/2026</div><div class="src-u">https://www.cairo24.com/2056247</div><div class="src-m">القاهرة 24 · 2025</div></div></div><div class="src"><div class="src-n">[6]</div><div class="src-b"><div class="src-t">مؤشرات تنسيق الشهادات المعادلة 2025 (كوتة 5%)</div><div class="src-u">https://wissal.org/</div><div class="src-m">وصال · 2025</div></div></div><div class="src"><div class="src-n">[7]</div><div class="src-b"><div class="src-t">نتيجة تنسيق المرحلة الأولى 2025 — الطب 93.12%</div><div class="src-u">https://www.youm7.com/story/2025/8/3/7076332</div><div class="src-m">اليوم السابع · 2025</div></div></div><div class="src"><div class="src-n">[8]</div><div class="src-b"><div class="src-t">نص قرار وزير التربية والتعليم بنظام البكالوريا (قرار 213)</div><div class="src-u">https://www.almasryalyoum.com/news/details/3548138</div><div class="src-m">المصري اليوم · 2025</div></div></div><div class="src"><div class="src-n">[9]</div><div class="src-b"><div class="src-t">نظام البكالوريا المصرية الجديد — المواد والمسارات</div><div class="src-u">https://www.m3aarf.com/blog/</div><div class="src-m">منصة معارف · 2025</div></div></div><div class="src"><div class="src-n">[10]</div><div class="src-b"><div class="src-t">320 درجة المجموع النهائي لتالتة ثانوي</div><div class="src-u">https://www.youm7.com/story/2026/2/18/7304494</div><div class="src-m">اليوم السابع · 2026</div></div></div><div class="src"><div class="src-n">[11]</div><div class="src-b"><div class="src-t">الدبلومة الأمريكية: المميزات والعيوب والمناهج</div><div class="src-u">https://www.dirasaabroad.com/american-diploma/</div><div class="src-m">Dirasa Abroad · 2024</div></div></div><div class="src"><div class="src-n">[12]</div><div class="src-b"><div class="src-t">زيادة مصاريف المدارس الدولية 2026</div><div class="src-u">https://5khtawat.com/</div><div class="src-m">خمس خطوات · 2026</div></div></div><div class="src"><div class="src-n">[13]</div><div class="src-b"><div class="src-t">أسعار الدروس الخصوصية في مصر</div><div class="src-u">https://3oloomonline.com/blog/425</div><div class="src-m">علوم أونلاين · 2024</div></div></div><div class="src"><div class="src-n">[14]</div><div class="src-b"><div class="src-t">Thanaweya Amma is HARD (نقاش)</div><div class="src-u">https://www.reddit.com/r/Egypt/comments/1chmxvv/thanaweya_amma_is_hard/</div><div class="src-m">Reddit r/Egypt · 2024</div></div></div><div class="src"><div class="src-n">[15]</div><div class="src-b"><div class="src-t">American Diploma vs Thanaweya (مقارنة)</div><div class="src-u">https://www.reddit.com/r/Egypt/comments/s320pc/</div><div class="src-m">Reddit r/Egypt · 2023</div></div></div><div class="src"><div class="src-n">[16]</div><div class="src-b"><div class="src-t">طالبة دخلت طب حكومي بالدبلومة (1500/1560)</div><div class="src-u">https://www.youtube.com/watch?v=CYOHFyz3juA</div><div class="src-m">YouTube · 2024</div></div></div><div class="src"><div class="src-n">[17]</div><div class="src-b"><div class="src-t">طالب طب حكومي متخرج من أمريكان (جروب)</div><div class="src-u">https://www.facebook.com/groups/763377403741031/</div><div class="src-m">Facebook · 2024</div></div></div><div class="src"><div class="src-n">[18]</div><div class="src-b"><div class="src-t">صعوبة ترايل الايست (تجربة)</div><div class="src-u">https://www.tiktok.com/@dr.mohamed.samy.team/video/7640525030706777365</div><div class="src-m">TikTok · 2024</div></div></div></section>
+  <div id="progress"></div><button id="themebtn" title="Theme">☀️ فاتح / 🌙 غامق</button><button id="totop" title="أعلى">↑</button><script>const p=document.getElementById("progress");const b=document.getElementById("totop");const tb=document.getElementById("themebtn");const root=document.documentElement;if(localStorage.getItem("rtheme")=="alt")root.setAttribute("data-theme","alt");tb.onclick=()=>{const on=root.getAttribute("data-theme")=="alt";if(on){root.removeAttribute("data-theme");localStorage.setItem("rtheme","base");}else{root.setAttribute("data-theme","alt");localStorage.setItem("rtheme","alt");}};addEventListener("scroll",()=>{const h=document.documentElement;const sc=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;p.style.width=sc+"%";b.style.display=h.scrollTop>400?"flex":"none";});b.onclick=()=>scrollTo({top:0,behavior:"smooth"});</script>
+</body></html>
